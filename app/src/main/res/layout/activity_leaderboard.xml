@@ -1,10 +1,210 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".LeaderboardActivity">
+    tools:context=".LeaderboardActivity"
+    android:orientation="vertical"
+    android:background="@color/white">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Game Banner -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scaleType="centerInside"
+        android:src="@drawable/img_wakamole_text"/>
+
+    <!-- Leaderboard text -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/purple"
+        android:textAppearance="@style/TextAppearance.AppCompat.Headline"
+        android:text="@string/leaderboard_text"/>
+
+    <!-- List of players -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="9"
+        android:layout_margin="20dp"
+        android:orientation="vertical">
+
+        <!-- First player -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:src="@drawable/img_blue_mole"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_avatar1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="0dp"
+                android:text="@string/player1_score_text"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="10dp"
+                android:text="@string/player1_score"/>
+
+        </LinearLayout>
+
+        <!-- Second player -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:src="@drawable/img_pink_mole"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_avatar2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="0dp"
+                android:text="@string/player2_score_text"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="10dp"
+                android:text="@string/player2_score"/>
+
+        </LinearLayout>
+
+        <!-- Third player -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:src="@drawable/img_purple_mole"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_avatar3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="0dp"
+                android:text="@string/player3_score_text"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="10dp"
+                android:text="@string/player3_score"/>
+
+        </LinearLayout>
+
+        <!-- Fourth player -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:src="@drawable/img_orange_mole"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_avatar4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="0dp"
+                android:text="@string/player4_score_text"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="10dp"
+                android:text="@string/player4_score"/>
+
+        </LinearLayout>
+
+        <!-- Fifth player -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:src="@drawable/img_green_mole"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_avatar5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="0dp"
+                android:text="@string/player5_score_text"/>
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:padding="10dp"
+                android:text="@string/player5_score"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

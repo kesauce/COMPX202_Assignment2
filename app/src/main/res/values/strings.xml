@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Whack-a-Mole</string>
     <string name="play_button">Play Game</string>
-    <string name="leaderboard_button">Leaderboard</string>
+    <string name="leaderboard_text">Leaderboard</string>
     <string name="timer_text">Timer: 0</string>
     <string name="score_text">Score: 0</string>
     <string name="hint_enter_text">Enter name</string>
@@ -13,4 +13,14 @@
     <string name="pink_text">Pink</string>
     <string name="submit_button_text">Submit</string>
     <string name="avatar_colour_text">Avatar Colour</string>
+    <string name="player1_score_text">Player 1 scored:</string>
+    <string name="player1_score">5</string>
+    <string name="player2_score_text">Player 2 scored:</string>
+    <string name="player2_score">4</string>
+    <string name="player3_score_text">Player 3 scored:</string>
+    <string name="player3_score">3</string>
+    <string name="player4_score_text">Player 4 scored:</string>
+    <string name="player4_score">4</string>
+    <string name="player5_score_text">Player 5 scored:</string>
+    <string name="player5_score">1</string>
 </resources>

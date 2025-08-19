@@ -46,7 +46,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
-            android:text="@string/leaderboard_button"/>
+            android:text="@string/leaderboard_text"/>
         <!--            android:onClick="onClickLeaderboard"/>-->
 
 

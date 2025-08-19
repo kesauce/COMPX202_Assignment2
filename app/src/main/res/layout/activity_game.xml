@@ -36,7 +36,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:textAppearance="@style/TextAppearance.AppCompat.Title"
-                android:layout_gravity="center"
+                android:gravity="center"
                 android:text="@string/timer_text"/>
 
             <TextView
@@ -45,7 +45,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:textAppearance="@style/TextAppearance.AppCompat.Title"
-                android:layout_gravity="center"
+                android:gravity="center"
                 android:text="@string/score_text"/>
 
         </LinearLayout>

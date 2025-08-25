@@ -30,8 +30,8 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
-            android:text="@string/play_button"/>
-<!--            android:onClick="onClickPlay"/>-->
+            android:text="@string/play_button"
+            android:onClick="onClickPlay"/>
 
         
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -49,8 +49,8 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
-            android:text="@string/leaderboard_text"/>
-        <!--            android:onClick="onClickLeaderboard"/>-->
+            android:text="@string/leaderboard_text"
+            android:onClick="onClickLeaderboard"/>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

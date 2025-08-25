@@ -3,7 +3,7 @@ package com.example.whack_a_mole;
 import android.content.Context;
 import android.os.CountDownTimer;
 import android.widget.TextView;
-
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.logging.Handler;
 

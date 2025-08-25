@@ -1,5 +1,6 @@
 package com.example.whack_a_mole;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -20,5 +21,15 @@ public class PlayerActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    // GHoes back to the main activity when back button is pressed
+    public void onBackPressedDispatcher() {
+
+        // Move to the main activity page
+        Intent intent = new Intent(this, MainActivity.class);
+
+        startActivity(intent);
+
     }
 }

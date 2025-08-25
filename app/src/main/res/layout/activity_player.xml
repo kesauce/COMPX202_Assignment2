@@ -28,7 +28,7 @@
         android:textAppearance="@style/TextAppearance.AppCompat.Headline"
         android:text="@string/score_text"/>
 
-    <!-- Enter name -->
+    <!-- Enter name textbox -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -46,7 +46,7 @@
 
     </LinearLayout>
 
-    <!-- Avatar colour -->
+    <!-- Avatar colour radio buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -67,36 +67,42 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
+            <!-- Grey -->
             <RadioButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:text="@string/grey_text"/>
 
+            <!-- Blue -->
             <RadioButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:text="@string/blue_text"/>
 
+            <!-- Orange -->
             <RadioButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:text="@string/orange_text"/>
 
+            <!-- Green -->
             <RadioButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:text="@string/green_text"/>
 
+            <!-- Purple -->
             <RadioButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:text="@string/purple_text"/>
 
+            <!-- Pink -->
             <RadioButton
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -113,6 +119,7 @@
         android:layout_weight="2"
         android:padding="20dp">
 
+        <!-- Submit button -->
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

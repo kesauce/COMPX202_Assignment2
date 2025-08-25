@@ -52,7 +52,7 @@
 
     </LinearLayout>
 
-    <!-- First row of dirt holes -->
+    <!-- First row of holes -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -88,7 +88,7 @@
 
     </LinearLayout>
 
-    <!-- Second row of dirt holes -->
+    <!-- Second row of holes -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

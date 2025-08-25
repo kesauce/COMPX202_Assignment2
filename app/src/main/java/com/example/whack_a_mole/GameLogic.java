@@ -1,0 +1,27 @@
+package com.example.whack_a_mole;
+
+import android.content.Context;
+import android.os.CountDownTimer;
+import android.widget.TextView;
+
+import java.util.Random;
+import java.util.logging.Handler;
+
+public class GameLogic {
+
+    // Attributes
+    private long MOLE_DISPLAY_TIME;
+    private long GAME_DURATION;
+    private int currentScore;
+    private int timeRemaining;
+    private int currentMoleIndex;
+    private Handler moleHandler;
+    private Runnable moleRunnable;
+    private CountDownTimer gameTimer;
+    private Random random;
+    private ArrayList<Mole> moles;
+    private TextView scoreTextView;
+    private TextView timerTextView;
+    private boolean isGameRunnning;
+    private Context context;
+}

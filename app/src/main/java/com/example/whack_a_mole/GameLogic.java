@@ -9,7 +9,7 @@ import java.util.logging.Handler;
 
 public class GameLogic {
 
-    // Attributes
+    // Fields
     private long MOLE_DISPLAY_TIME;
     private long GAME_DURATION;
     private int currentScore;

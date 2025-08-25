@@ -29,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
     public void onClickPlay(View view)
     {
 
-        // Move to the game activity page and pass the type of details needed
+        // Move to the game activity page
         Intent intent = new Intent(this, GameActivity.class);
 
         startActivity(intent);
@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
     public void onClickLeaderboard(View view)
     {
 
-        // Move to the leaderboard activity page and pass the type of details needed
+        // Move to the leaderboard activity page
         Intent intent = new Intent(this, LeaderboardActivity.class);
 
         startActivity(intent);

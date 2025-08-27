@@ -2,7 +2,9 @@ package com.example.whack_a_mole;
 
 import android.content.Context;
 import android.os.CountDownTimer;
+import android.widget.ImageView;
 import android.widget.TextView;
+
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.logging.Handler;
@@ -24,4 +26,17 @@ public class GameLogic {
     private TextView timerTextView;
     private boolean isGameRunnning;
     private Context context;
+
+    // Constructor and initialising fields
+    public GameLogic(Context c, ArrayList<ImageView> moleViews, TextView scoreText, TextView timerText){
+        context = c;
+        scoreTextView = scoreText;
+        timerTextView = timerText;
+
+        // Create a mole for every image view
+        for (ImageView moleView :moleViews) {
+            Mole newMole = new Mole();
+            moles.add(newMole);
+        }
+    }
 }

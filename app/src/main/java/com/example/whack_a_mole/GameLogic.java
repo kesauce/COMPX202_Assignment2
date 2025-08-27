@@ -34,9 +34,38 @@ public class GameLogic {
         timerTextView = timerText;
 
         // Create a mole for every image view
-        for (ImageView moleView :moleViews) {
-            Mole newMole = new Mole();
+        for (ImageView moleView : moleViews) {
+            Mole newMole = new Mole(moleViews.indexOf(moleView), moleView);
             moles.add(newMole);
         }
+    }
+
+    // Methods
+    public void startGame(){
+
+    }
+
+    public void startTime(){
+
+    }
+
+    private void startMoleLoop(){
+
+    }
+
+    private void stopMoleLoop(){
+
+    }
+
+    private void showMole(int index){
+
+    }
+
+    private void hideMole(){
+
+    }
+
+    private void updateScoreText(){
+
     }
 }

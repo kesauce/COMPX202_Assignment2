@@ -2,6 +2,7 @@ package com.example.whack_a_mole;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,9 +22,11 @@ public class PlayerActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+
     }
 
-    // GHoes back to the main activity when back button is pressed
+    // Goes back to the main activity when back button is pressed
     public void onBackPressedDispatcher() {
 
         // Move to the main activity page
@@ -31,5 +34,13 @@ public class PlayerActivity extends AppCompatActivity {
 
         startActivity(intent);
 
+    }
+
+    // Submit button
+    public void onClickSubmit(View view){
+        // Move to the leaderboard activity page
+        Intent intent = new Intent(this, LeaderboardActivity.class);
+
+        startActivity(intent);
     }
 }

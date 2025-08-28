@@ -38,7 +38,7 @@
         android:orientation="vertical">
     
         <EditText
-            android:id="@+id/ed_playername"
+            android:id="@+id/et_playername"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
@@ -126,8 +126,8 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
-            android:text="@string/submit_button_text"/>
-<!--            android:onClick="onClickSubmit"-->
+            android:text="@string/submit_button_text"
+            android:onClick="onClickSubmit"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>

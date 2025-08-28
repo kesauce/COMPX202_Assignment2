@@ -14,8 +14,9 @@ import java.util.ArrayList;
 
 public class GameActivity extends AppCompatActivity {
 
-    // Create a new instance of game logic
+    // Create a new instance of game logic and moles
     private GameLogic gameLogic;
+    ArrayList<ImageView> moleViews = new ArrayList<ImageView>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,8 +30,6 @@ public class GameActivity extends AppCompatActivity {
         });
 
         // Get the arraylist of image views of moles
-        ArrayList<ImageView> moleViews = new ArrayList<ImageView>();
-
         moleViews.add(findViewById(R.id.iv_without_mole_01));
         moleViews.add(findViewById(R.id.iv_without_mole_02));
         moleViews.add(findViewById(R.id.iv_without_mole_03));

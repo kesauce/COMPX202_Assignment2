@@ -1,6 +1,9 @@
 package com.example.whack_a_mole;
 
+import static androidx.core.content.ContextCompat.startActivity;
+
 import android.content.Context;
+import android.content.Intent;
 import android.os.CountDownTimer;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -46,7 +49,18 @@ public class GameLogic {
     }
 
     public void startTime(){
-
+        new CountDownTimer(30000, 1000) { // Total time, tick interval
+            public void onTick(long millisUntilFinished) {
+                // Update the timer TextView
+                long secondsRemaining = millisUntilFinished / 1000;
+                timerTextView.setText("Timer: " + secondsRemaining);
+            }
+            public void onFinish() {
+                // End the game and move to the next screen
+//                Intent intent = new Intent(context, PlayerActivity.class);
+//                startActivity(intent);
+            }
+        }.start();
     }
 
     private void startMoleLoop(){

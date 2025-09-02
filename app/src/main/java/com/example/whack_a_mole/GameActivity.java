@@ -47,6 +47,8 @@ public class GameActivity extends AppCompatActivity {
         // Set the game logic
         gameLogic = new GameLogic(getApplicationContext(), moleViews, scoreView, timerView);
 
+        // Start the game
+        gameLogic.startGame();
     }
 
 }

@@ -45,7 +45,8 @@ public class GameLogic {
 
     // Methods
     public void startGame(){
-
+        // Start the timer
+        this.startTime();
     }
 
     public void startTime(){

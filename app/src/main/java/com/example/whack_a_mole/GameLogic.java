@@ -24,7 +24,7 @@ public class GameLogic {
     private Runnable moleRunnable;
     private CountDownTimer gameTimer;
     private Random random;
-    private ArrayList<Mole> moles;
+    private ArrayList<Mole> moles = new ArrayList<Mole>();
     private TextView scoreTextView;
     private TextView timerTextView;
     private boolean isGameRunnning;
@@ -37,8 +37,8 @@ public class GameLogic {
         timerTextView = timerText;
 
         // Create a mole for every image view
-        for (ImageView moleView : moleViews) {
-            Mole newMole = new Mole(moleViews.indexOf(moleView), moleView);
+        for (int i = 0; i < moleViews.size(); i++){
+            Mole newMole = new Mole(i, moleViews.get(i));
             moles.add(newMole);
         }
     }

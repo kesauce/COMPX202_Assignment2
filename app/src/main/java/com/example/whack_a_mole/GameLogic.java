@@ -62,8 +62,9 @@ public class GameLogic {
             public void onFinish() {
                 // Stop spawning moles
                 stopMoleLoop();
-                // End the game and move to the next screen
+                // End the game and move to the next screen and also send the final score
                 Intent intent = new Intent(context, PlayerActivity.class);
+                intent.putExtra("finalScore", currentScore);
                 context.startActivity(intent);
             }
         }.start();

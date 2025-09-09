@@ -36,13 +36,20 @@ public class PlayerActivity extends AppCompatActivity {
         playerScore = findViewById(R.id.tv_playerscore);
         playerName = findViewById(R.id.et_playername);
         playerAvatar = findViewById(R.id.rg_avatar);
+
+        // Get the intent
+        Intent intent = getIntent();
+
+        // Retrieve the data using the same key
+        int score = intent.getIntExtra("finalScore", 0);  // 0 is default if not found
+
+        playerScore.setText("Score: " + score);
     }
 
     // Submit button
     public void onClickSubmit(View view){
         // Move to the leaderboard activity page
         Intent intent = new Intent(this, LeaderboardActivity.class);
-
         startActivity(intent);
     }
 }

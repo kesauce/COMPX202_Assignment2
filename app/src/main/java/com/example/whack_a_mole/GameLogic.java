@@ -60,6 +60,8 @@ public class GameLogic {
                 timerTextView.setText("Timer: " + secondsRemaining);
             }
             public void onFinish() {
+                // Stop spawning moles
+                stopMoleLoop();
                 // End the game and move to the next screen
                 Intent intent = new Intent(context, PlayerActivity.class);
                 context.startActivity(intent);
@@ -79,6 +81,7 @@ public class GameLogic {
                 int randIndex = random.nextInt(9);
                 showMole(randIndex);
 
+                // Timer until the mole disappears
                 new CountDownTimer(1000, 1000) {
                     @Override
                     public void onTick(long millisUntilFinished) {
@@ -101,7 +104,9 @@ public class GameLogic {
     }
 
     private void stopMoleLoop(){
-
+        if (moleHandler != null && moleRunnable != null) {
+            moleHandler.removeCallbacks(moleRunnable);
+        }
     }
 
     private void showMole(int index){

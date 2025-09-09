@@ -38,16 +38,6 @@ public class PlayerActivity extends AppCompatActivity {
         playerAvatar = findViewById(R.id.rg_avatar);
     }
 
-    // Goes back to the main activity when back button is pressed
-    public void onBackPressedDispatcher() {
-
-        // Move to the main activity page
-        Intent intent = new Intent(this, MainActivity.class);
-
-        startActivity(intent);
-
-    }
-
     // Submit button
     public void onClickSubmit(View view){
         // Move to the leaderboard activity page

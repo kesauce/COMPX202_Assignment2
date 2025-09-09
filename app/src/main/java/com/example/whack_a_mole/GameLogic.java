@@ -16,8 +16,8 @@ import android.os.Handler;
 public class GameLogic {
 
     // Fields
-    private static final long MOLE_DISPLAY_TIME = 1000;
-    private static final long GAME_DURATION = 5000;
+    private static final long MOLE_DISPLAY_TIME = 700;
+    private static final long GAME_DURATION = 50000;
     private int currentScore;
     private int timeRemaining;
     private int currentMoleIndex;
@@ -77,21 +77,44 @@ public class GameLogic {
         moleRunnable = new Runnable() {
             @Override
             public void run() {
-                // Find a random index for the mole to appear and show it
+                // Find a random index for the mole to appear and ensures it's not already visible
                 int randIndex = random.nextInt(9);
-                showMole(randIndex);
+                while(moles.get(randIndex).isVisible()){
+                    randIndex = random.nextInt(9);
+                }
+                int finalRandIndex = randIndex;
+
+                // Grab the mole and show
+                Mole m = moles.get(finalRandIndex);
+                showMole(finalRandIndex);
+
+                // Checks if the mole has been clicked while visible
+                for (int i = 0; i < moles.size(); i++) {
+                    Mole moleChecker = moles.get(i);
+                    ImageView moleImageView = moleChecker.getImageView();
+                    int index = i;
+
+                    moleImageView.setOnClickListener(v -> {
+                        // Increment score and immediately hide the mole
+                        if (moleChecker.isVisible()){
+                            currentScore++;
+                            updateScoreText();
+                            hideMole(index);
+                        }
+                    });
+
+                }
 
                 // Timer until the mole disappears
                 new CountDownTimer(1000, 1000) {
                     @Override
                     public void onTick(long millisUntilFinished) {
-                        // optional tick
                     }
 
                     @Override
                     public void onFinish() {
                         // Runs after 1 second
-                        hideMole(randIndex);
+                        hideMole(finalRandIndex);
                     }
                 }.start();
 
@@ -134,6 +157,6 @@ public class GameLogic {
     }
 
     private void updateScoreText(){
-
+        scoreTextView.setText("Score: " + currentScore);
     }
 }

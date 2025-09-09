@@ -14,10 +14,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class PlayerActivity extends AppCompatActivity {
-    // Grab the views, final score, and leaderboard instance
-    private TextView playerScore = findViewById(R.id.tv_playerscore);
-    private EditText playerName = findViewById(R.id.et_playername);
-    private RadioGroup playerAvatar = findViewById(R.id.rg_avatar);
+    // Declare the views, final score, and leaderboard instance
+    private TextView playerScore;
+    private EditText playerName;
+    private RadioGroup playerAvatar;
     private int finalScore;
     private Leaderboard leaderboardInstance;
 
@@ -32,6 +32,10 @@ public class PlayerActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Grab the views, final score, and leaderboard instance
+        playerScore = findViewById(R.id.tv_playerscore);
+        playerName = findViewById(R.id.et_playername);
+        playerAvatar = findViewById(R.id.rg_avatar);
     }
 
     // Goes back to the main activity when back button is pressed

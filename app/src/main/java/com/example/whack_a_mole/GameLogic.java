@@ -15,8 +15,8 @@ import java.util.logging.Handler;
 public class GameLogic {
 
     // Fields
-    private long MOLE_DISPLAY_TIME;
-    private long GAME_DURATION;
+    private static final long MOLE_DISPLAY_TIME = 20000;
+    private static final long GAME_DURATION = 5000;
     private int currentScore;
     private int timeRemaining;
     private int currentMoleIndex;
@@ -24,7 +24,7 @@ public class GameLogic {
     private Runnable moleRunnable;
     private CountDownTimer gameTimer;
     private Random random;
-    private ArrayList<Mole> moles = new ArrayList<Mole>();
+    private ArrayList<Mole> moles;
     private TextView scoreTextView;
     private TextView timerTextView;
     private boolean isGameRunnning;
@@ -35,6 +35,7 @@ public class GameLogic {
         context = c;
         scoreTextView = scoreText;
         timerTextView = timerText;
+        moles = new ArrayList<Mole>();
 
         // Create a mole for every image view
         for (int i = 0; i < moleViews.size(); i++){
@@ -50,7 +51,7 @@ public class GameLogic {
     }
 
     public void startTime(){
-        new CountDownTimer(30000, 1000) { // Total time, tick interval
+        new CountDownTimer(GAME_DURATION, 1000) { // Total time, tick interval
             public void onTick(long millisUntilFinished) {
                 // Update the timer TextView
                 long secondsRemaining = millisUntilFinished / 1000;
@@ -58,8 +59,8 @@ public class GameLogic {
             }
             public void onFinish() {
                 // End the game and move to the next screen
-//                Intent intent = new Intent(context, PlayerActivity.class);
-//                startActivity(intent);
+                Intent intent = new Intent(context, PlayerActivity.class);
+                context.startActivity(intent);
             }
         }.start();
     }

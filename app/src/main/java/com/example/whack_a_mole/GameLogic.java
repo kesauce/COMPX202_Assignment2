@@ -79,6 +79,18 @@ public class GameLogic {
                 int randIndex = random.nextInt(9);
                 showMole(randIndex);
 
+                new CountDownTimer(1000, 1000) {
+                    @Override
+                    public void onTick(long millisUntilFinished) {
+                        // optional tick
+                    }
+
+                    @Override
+                    public void onFinish() {
+                        // Runs after 1 second
+                        hideMole(randIndex);
+                    }
+                }.start();
 
 
                 // Schedule this to run again after a delay
@@ -101,12 +113,13 @@ public class GameLogic {
         moleImageView.setImageResource(R.drawable.img_with_mole);
     }
 
-    private void hideMole(){
-        //Goes through mole and sets their image view to empty
-        for (Mole m : moles) {
-            ImageView moleImageView = m.getImageView();
-            moleImageView.setImageResource(R.drawable.img_without_mole);
-        }
+    private void hideMole(int index){
+        // Grab the mole and image view of the index
+        Mole mole = moles.get(index);
+        ImageView moleImageView = mole.getImageView();
+
+        // Change the image view image to the showing mole
+        moleImageView.setImageResource(R.drawable.img_without_mole);
     }
 
     private void updateScoreText(){

@@ -116,6 +116,9 @@ public class GameLogic {
 
         // Change the image view image to the showing mole
         moleImageView.setImageResource(R.drawable.img_with_mole);
+
+        // Set visibility
+        mole.setVisible(true);
     }
 
     private void hideMole(int index){
@@ -125,6 +128,9 @@ public class GameLogic {
 
         // Change the image view image to the showing mole
         moleImageView.setImageResource(R.drawable.img_without_mole);
+
+        // Set visibility
+        mole.setVisible(false);
     }
 
     private void updateScoreText(){

@@ -4,17 +4,24 @@ import java.util.ArrayList;
 
 public class Leaderboard {
     // Fields
-    private Leaderboard leaderboardInstance;
-    private ArrayList<Player> leaderboard = new ArrayList<Player>();
+    private static Leaderboard leaderboardInstance = null;
+    private ArrayList<Player> leaderboard;
     private final int MAX_LEADERBOARD_SIZE = 5;
 
     // Constructor
-    public Leaderboard(){
+    private Leaderboard(){
+        // Ensures there's only 1 instance of the leaderboard
+        leaderboard = new ArrayList<Player>();
 
     }
 
     // Methods
-    public Leaderboard getInstance(){
+    public static Leaderboard getInstance(){
+        // Ensures there's only 1 instance of the leaderboard
+        if (leaderboardInstance == null){
+            leaderboardInstance = new Leaderboard();
+        }
+
         return leaderboardInstance;
     }
 

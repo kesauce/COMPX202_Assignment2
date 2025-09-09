@@ -1,7 +1,5 @@
 package com.example.whack_a_mole;
 
-import static androidx.core.content.ContextCompat.startActivity;
-
 import android.content.Context;
 import android.content.Intent;
 import android.os.CountDownTimer;
@@ -16,8 +14,8 @@ import android.os.Handler;
 public class GameLogic {
 
     // Fields
-    private static final long MOLE_DISPLAY_TIME = 700;
-    private static final long GAME_DURATION = 50000;
+    private static final long MOLE_DISPLAY_TIME = 1000;
+    private static final long GAME_DURATION = 5000;
     private int currentScore;
     private int timeRemaining;
     private int currentMoleIndex;
@@ -28,7 +26,7 @@ public class GameLogic {
     private ArrayList<Mole> moles;
     private TextView scoreTextView;
     private TextView timerTextView;
-    private boolean isGameRunnning;
+    private boolean isGameRunning;
     private Context context;
 
     // Constructor and initialising fields
@@ -47,32 +45,39 @@ public class GameLogic {
 
     // Methods
     public void startGame(){
+        isGameRunning = true;
+
         // Start the timer and the mole loop
         this.startTime();
         this.startMoleLoop();
     }
 
     public void startTime(){
-        new CountDownTimer(GAME_DURATION, 1000) { // Total time, tick interval
+        gameTimer = new CountDownTimer(GAME_DURATION, 1000) { // Total time, tick interval
+
             public void onTick(long millisUntilFinished) {
                 // Update the timer TextView
                 long secondsRemaining = millisUntilFinished / 1000;
-                timerTextView.setText("Timer: " + secondsRemaining);
+                timeRemaining = (int)secondsRemaining;
+                timerTextView.setText("Timer: " + timeRemaining);
             }
+
             public void onFinish() {
                 // Stop spawning moles
                 stopMoleLoop();
+
                 // End the game and move to the next screen and also send the final score
                 Intent intent = new Intent(context, PlayerActivity.class);
                 intent.putExtra("finalScore", currentScore);
                 context.startActivity(intent);
             }
-        }.start();
+        };
+
+        gameTimer.start();
     }
 
     private void startMoleLoop(){
         moleHandler = new Handler(Looper.getMainLooper());
-        Runnable moleRunnable;
 
         // Inside your GameLogic class
         moleRunnable = new Runnable() {
@@ -83,41 +88,31 @@ public class GameLogic {
                 while(moles.get(randIndex).isVisible()){
                     randIndex = random.nextInt(9);
                 }
-                int finalRandIndex = randIndex;
+                currentMoleIndex = randIndex;
 
                 // Grab the mole and show
-                Mole m = moles.get(finalRandIndex);
-                showMole(finalRandIndex);
+                showMole(currentMoleIndex);
 
                 // Checks if the mole has been clicked while visible
                 for (int i = 0; i < moles.size(); i++) {
                     Mole moleChecker = moles.get(i);
                     ImageView moleImageView = moleChecker.getImageView();
-                    int index = i;
 
                     moleImageView.setOnClickListener(v -> {
                         // Increment score and immediately hide the mole
                         if (moleChecker.isVisible()){
                             currentScore++;
                             updateScoreText();
-                            hideMole(index);
+                            hideMole();
                         }
                     });
 
                 }
 
                 // Timer until the mole disappears
-                new CountDownTimer(1000, 1000) {
-                    @Override
-                    public void onTick(long millisUntilFinished) {
-                    }
-
-                    @Override
-                    public void onFinish() {
-                        // Runs after 1 second
-                        hideMole(finalRandIndex);
-                    }
-                }.start();
+                moleHandler.postDelayed(() -> {
+                    hideMole();
+                }, 1000);
 
 
                 // Schedule this to run again after a delay
@@ -128,9 +123,9 @@ public class GameLogic {
     }
 
     private void stopMoleLoop(){
-        if (moleHandler != null && moleRunnable != null) {
-            moleHandler.removeCallbacks(moleRunnable);
-        }
+        moleHandler.removeCallbacks(moleRunnable);
+
+        isGameRunning = false;
     }
 
     private void showMole(int index){
@@ -145,16 +140,18 @@ public class GameLogic {
         mole.setVisible(true);
     }
 
-    private void hideMole(int index){
-        // Grab the mole and image view of the index
-        Mole mole = moles.get(index);
-        ImageView moleImageView = mole.getImageView();
+    private void hideMole(){
+        // Hide all the moles
+        for (int i = 0; i < moles.size(); i++) {
+            Mole mole = moles.get(i);
+            ImageView moleImageView = mole.getImageView();
 
-        // Change the image view image to the showing mole
-        moleImageView.setImageResource(R.drawable.img_without_mole);
+            // Change the image view image to the showing mole
+            moleImageView.setImageResource(R.drawable.img_without_mole);
 
-        // Set visibility
-        mole.setVisible(false);
+            // Set visibility
+            mole.setVisible(false);
+        }
     }
 
     private void updateScoreText(){

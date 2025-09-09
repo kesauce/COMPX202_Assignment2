@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
@@ -41,13 +42,24 @@ public class PlayerActivity extends AppCompatActivity {
         Intent intent = getIntent();
 
         // Retrieve the data using the same key
-        int score = intent.getIntExtra("finalScore", 0);  // 0 is default if not found
+        int finalScore = intent.getIntExtra("finalScore", 0);  // 0 is default if not found
 
-        playerScore.setText("Score: " + score);
+        playerScore.setText("Score: " + finalScore);
+
+        // Get leaderboard instance
+        leaderboardInstance = Leaderboard.getInstance();
     }
 
     // Submit button
     public void onClickSubmit(View view){
+        // Get the text of the selected radio button
+//        int selectedId = playerAvatar.getCheckedRadioButtonId();
+//        RadioButton selectedRadioButton = findViewById(selectedId);
+//        String avatarColour = selectedRadioButton.getText().toString();
+//
+//        Player player = new Player(playerName.getText().toString(), , finalScore);
+
+
         // Move to the leaderboard activity page
         Intent intent = new Intent(this, LeaderboardActivity.class);
         startActivity(intent);

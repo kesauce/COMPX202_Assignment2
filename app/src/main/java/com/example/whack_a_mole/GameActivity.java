@@ -45,7 +45,7 @@ public class GameActivity extends AppCompatActivity {
         TextView timerView = findViewById(R.id.tv_timer_text);
 
         // Set the game logic
-        gameLogic = new GameLogic(this, moleViews, scoreView, timerView);
+        gameLogic = new GameLogic(GameActivity.this, moleViews, scoreView, timerView);
 
         // Start the game
         gameLogic.startGame();

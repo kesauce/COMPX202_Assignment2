@@ -5,6 +5,7 @@ import static androidx.core.content.ContextCompat.startActivity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.CountDownTimer;
+import android.os.Looper;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -15,7 +16,7 @@ import android.os.Handler;
 public class GameLogic {
 
     // Fields
-    private static final long MOLE_DISPLAY_TIME = 20000;
+    private static final long MOLE_DISPLAY_TIME = 1000;
     private static final long GAME_DURATION = 5000;
     private int currentScore;
     private int timeRemaining;
@@ -23,7 +24,7 @@ public class GameLogic {
     private Handler moleHandler;
     private Runnable moleRunnable;
     private CountDownTimer gameTimer;
-    private Random random;
+    private Random random = new Random();
     private ArrayList<Mole> moles;
     private TextView scoreTextView;
     private TextView timerTextView;
@@ -46,8 +47,9 @@ public class GameLogic {
 
     // Methods
     public void startGame(){
-        // Start the timer
+        // Start the timer and the mole loop
         this.startTime();
+        this.startMoleLoop();
     }
 
     public void startTime(){
@@ -66,14 +68,16 @@ public class GameLogic {
     }
 
     private void startMoleLoop(){
-        Handler moleHandler = new Handler();
+        moleHandler = new Handler(Looper.getMainLooper());
         Runnable moleRunnable;
 
         // Inside your GameLogic class
         moleRunnable = new Runnable() {
             @Override
             public void run() {
-                // Find a random index for the mole to appear
+                // Find a random index for the mole to appear and show it
+                int randIndex = random.nextInt(9);
+                showMole(randIndex);
 
 
 

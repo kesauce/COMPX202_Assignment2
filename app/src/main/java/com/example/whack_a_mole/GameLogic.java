@@ -10,7 +10,7 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Random;
-import java.util.logging.Handler;
+import android.os.Handler;
 
 public class GameLogic {
 
@@ -66,7 +66,22 @@ public class GameLogic {
     }
 
     private void startMoleLoop(){
+        Handler moleHandler = new Handler();
+        Runnable moleRunnable;
 
+        // Inside your GameLogic class
+        moleRunnable = new Runnable() {
+            @Override
+            public void run() {
+                // Find a random index for the mole to appear
+
+
+
+                // Schedule this to run again after a delay
+                moleHandler.postDelayed(this, MOLE_DISPLAY_TIME);
+            }
+        };
+        moleHandler.post(moleRunnable); // Starts the loop
     }
 
     private void stopMoleLoop(){
@@ -74,11 +89,20 @@ public class GameLogic {
     }
 
     private void showMole(int index){
+        // Grab the mole and image view of the index
+        Mole mole = moles.get(index);
+        ImageView moleImageView = mole.getImageView();
 
+        // Change the image view image to the showing mole
+        moleImageView.setImageResource(R.drawable.img_with_mole);
     }
 
     private void hideMole(){
-
+        //Goes through mole and sets their image view to empty
+        for (Mole m : moles) {
+            ImageView moleImageView = m.getImageView();
+            moleImageView.setImageResource(R.drawable.img_without_mole);
+        }
     }
 
     private void updateScoreText(){

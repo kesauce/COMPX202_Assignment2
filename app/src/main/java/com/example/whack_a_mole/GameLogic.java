@@ -83,6 +83,9 @@ public class GameLogic {
         moleRunnable = new Runnable() {
             @Override
             public void run() {
+                // Clear all moles
+                hideMole();
+                
                 // Find a random index for the mole to appear and ensures it's not already visible
                 int randIndex = random.nextInt(9);
                 while(moles.get(randIndex).isVisible()){
@@ -108,12 +111,6 @@ public class GameLogic {
                     });
 
                 }
-
-                // Timer until the mole disappears
-                moleHandler.postDelayed(() -> {
-                    hideMole();
-                }, 1000);
-
 
                 // Schedule this to run again after a delay
                 moleHandler.postDelayed(this, MOLE_DISPLAY_TIME);

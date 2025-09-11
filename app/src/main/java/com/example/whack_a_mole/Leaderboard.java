@@ -34,6 +34,7 @@ public class Leaderboard {
                 // Compare current player with new player
                 if (newPlayer.getPlayerScore() > leaderboard.get(i).getPlayerScore()){
                     leaderboard.add(i, newPlayer);
+                    break;
                 }
             }
 

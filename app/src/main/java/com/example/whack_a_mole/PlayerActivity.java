@@ -1,6 +1,7 @@
 package com.example.whack_a_mole;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -42,7 +44,7 @@ public class PlayerActivity extends AppCompatActivity {
         Intent intent = getIntent();
 
         // Retrieve the data using the same key
-        int finalScore = intent.getIntExtra("finalScore", 0);  // 0 is default if not found
+        finalScore = intent.getIntExtra("finalScore", 0);  // 0 is default if not found
 
         playerScore.setText("Score: " + finalScore);
 
@@ -53,11 +55,35 @@ public class PlayerActivity extends AppCompatActivity {
     // Submit button
     public void onClickSubmit(View view){
         // Get the text of the selected radio button
-//        int selectedId = playerAvatar.getCheckedRadioButtonId();
-//        RadioButton selectedRadioButton = findViewById(selectedId);
-//        String avatarColour = selectedRadioButton.getText().toString();
-//
-//        Player player = new Player(playerName.getText().toString(), , finalScore);
+        int selectedId = playerAvatar.getCheckedRadioButtonId();
+        RadioButton selectedRadioButton = findViewById(selectedId);
+        String avatarColour = selectedRadioButton.getText().toString();
+        Drawable avatar;
+        switch (avatarColour){
+            case "Blue":
+                avatar = ResourcesCompat.getDrawable(getResources(), R.drawable.img_blue_mole, getTheme());
+                break;
+            case "Orange":
+                avatar = ResourcesCompat.getDrawable(getResources(), R.drawable.img_orange_mole, getTheme());
+                break;
+            case "Green":
+                avatar = ResourcesCompat.getDrawable(getResources(), R.drawable.img_green_mole, getTheme());
+                break;
+            case "Purple":
+                avatar = ResourcesCompat.getDrawable(getResources(), R.drawable.img_purple_mole, getTheme());
+                break;
+            case "Pink":
+                avatar = ResourcesCompat.getDrawable(getResources(), R.drawable.img_pink_mole, getTheme());
+                break;
+            default:
+                avatar = ResourcesCompat.getDrawable(getResources(), R.drawable.img_grey_mole, getTheme());
+                break;
+
+        }
+
+        // Add player the leaderboard
+        Player player = new Player(playerName.getText().toString(), avatar, finalScore);
+        leaderboardInstance.updateLeaderboard(player);
 
 
         // Move to the leaderboard activity page

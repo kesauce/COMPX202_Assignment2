@@ -1,5 +1,6 @@
 package com.example.whack_a_mole;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.CountDownTimer;
@@ -63,13 +64,15 @@ public class GameLogic {
             }
 
             public void onFinish() {
-                // Stop spawning moles
-                stopMoleLoop();
+                if (!((Activity) context).isFinishing()) {
+                    // Stop spawning moles
+                    stopMoleLoop();
 
-                // End the game and move to the next screen and also send the final score
-                Intent intent = new Intent(context, PlayerActivity.class);
-                intent.putExtra("finalScore", currentScore);
-                context.startActivity(intent);
+                    // End the game and move to the next screen and also send the final score
+                    Intent intent = new Intent(context, PlayerActivity.class);
+                    intent.putExtra("finalScore", currentScore);
+                    context.startActivity(intent);
+                }
             }
         };
 

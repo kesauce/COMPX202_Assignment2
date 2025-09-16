@@ -1,6 +1,7 @@
 package com.example.whack_a_mole;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class Leaderboard {
     // Fields
@@ -26,24 +27,28 @@ public class Leaderboard {
     }
 
     public void updateLeaderboard(Player newPlayer){
-        // Checks if leaderboard is not empty
-        if (!leaderboard.isEmpty()){
-
-            // Checks where the new player sits at the leaderboard
-            for (int i = 0; i < leaderboard.size(); i++) {
-                // Compare current player with new player
+        // Checks if new player exists
+        for (int i = 0; i < leaderboard.size(); i++) {
+            if (newPlayer.getPlayerName().equals(leaderboard.get(i).getPlayerName())){
                 if (newPlayer.getPlayerScore() > leaderboard.get(i).getPlayerScore()){
-                    leaderboard.add(i, newPlayer);
-                    break;
+                    leaderboard.set(i, newPlayer);
+                    leaderboard.sort(Comparator.comparingInt(Player::getPlayerScore).reversed());
                 }
-            }
 
-            // Cut out the players after the max
-            leaderboard.subList(MAX_LEADERBOARD_SIZE + 1, leaderboard.size()).clear();
+                return;
+            }
         }
-        // If empty, add the new player
-        else{
+
+        if (leaderboard.size() < 5){
             leaderboard.add(newPlayer);
+            leaderboard.sort(Comparator.comparingInt(Player::getPlayerScore).reversed());
+        }
+        else{
+            if (newPlayer.getPlayerScore() > leaderboard.get(leaderboard.size() - 1).getPlayerScore()){
+                leaderboard.remove(leaderboard.size() - 1);
+                leaderboard.add(newPlayer);
+                leaderboard.sort(Comparator.comparingInt(Player::getPlayerScore).reversed());
+            }
         }
     }
 

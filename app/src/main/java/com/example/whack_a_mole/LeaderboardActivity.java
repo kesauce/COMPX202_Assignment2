@@ -1,6 +1,8 @@
 package com.example.whack_a_mole;
 
 import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,10 +10,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class LeaderboardActivity extends AppCompatActivity {
+import java.util.ArrayList;
 
-    // Initialise variables
-    private Leaderboard leaderboardInstance;
+public class LeaderboardActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +26,24 @@ public class LeaderboardActivity extends AppCompatActivity {
         });
 
         // Get leaderboard instance
-        leaderboardInstance = Leaderboard.getInstance();
+        Leaderboard leaderboardInstance = Leaderboard.getInstance();
+        ArrayList<Player> leaderboard = leaderboardInstance.getLeaderboard();
+
+        // Loop through players
+        for (int i = 0; i < leaderboard.size(); i++) {
+            int avatarID = getResources().getIdentifier("iv_leaderboard_avatar" + (i + 1), "id", getPackageName());
+            int nameID = getResources().getIdentifier("tv_leaderboard_avatar" + (i + 1), "id", getPackageName());
+            int scoreID = getResources().getIdentifier("tv_leaderboard_score" + (i + 1), "id", getPackageName());
+
+            // Set image and text views
+            ImageView avatarImageView = findViewById(avatarID);
+            avatarImageView.setImageDrawable(leaderboard.get(i).getPlayerAvatar());
+
+            TextView avatarTextView = findViewById(nameID);
+            avatarTextView.setText(leaderboard.get(i).getPlayerName() + " scored: ");
+
+            TextView scoreTextView = findViewById(scoreID);
+            scoreTextView.setText(String.valueOf(leaderboard.get(i).getPlayerScore()));
+        }
     }
 }

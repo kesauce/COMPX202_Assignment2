@@ -89,5 +89,6 @@ public class PlayerActivity extends AppCompatActivity {
         // Move to the leaderboard activity page
         Intent intent = new Intent(this, LeaderboardActivity.class);
         startActivity(intent);
+        finish();
     }
 }

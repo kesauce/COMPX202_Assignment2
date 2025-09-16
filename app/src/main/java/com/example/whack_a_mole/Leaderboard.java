@@ -27,17 +27,6 @@ public class Leaderboard {
     }
 
     public void updateLeaderboard(Player newPlayer){
-        // Checks if new player exists
-        for (int i = 0; i < leaderboard.size(); i++) {
-            if (newPlayer.getPlayerName().equals(leaderboard.get(i).getPlayerName())){
-                if (newPlayer.getPlayerScore() > leaderboard.get(i).getPlayerScore()){
-                    leaderboard.set(i, newPlayer);
-                    leaderboard.sort(Comparator.comparingInt(Player::getPlayerScore).reversed());
-                }
-
-                return;
-            }
-        }
 
         if (leaderboard.size() < 5){
             leaderboard.add(newPlayer);

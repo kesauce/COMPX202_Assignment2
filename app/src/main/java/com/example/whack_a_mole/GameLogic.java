@@ -16,7 +16,7 @@ public class GameLogic {
 
     // Fields
     private static final long MOLE_DISPLAY_TIME = 1000;
-    private static final long GAME_DURATION = 5000;
+    private static final long GAME_DURATION = 50000;
     private int currentScore;
     private int timeRemaining;
     private int currentMoleIndex;

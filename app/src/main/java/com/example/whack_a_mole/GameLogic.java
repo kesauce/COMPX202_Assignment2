@@ -49,8 +49,10 @@ public class GameLogic {
         isGameRunning = true;
 
         // Start the timer and the mole loop
-        this.startTime();
-        this.startMoleLoop();
+        if (isGameRunning){
+            this.startTime();
+            this.startMoleLoop();
+        }
     }
 
     public void startTime(){
@@ -131,13 +133,15 @@ public class GameLogic {
     private void showMole(int index){
         // Grab the mole and image view of the index
         Mole mole = moles.get(index);
-        ImageView moleImageView = mole.getImageView();
+        if (index == mole.getIndex()){
+            ImageView moleImageView = mole.getImageView();
 
-        // Change the image view image to the showing mole
-        moleImageView.setImageResource(R.drawable.img_with_mole);
+            // Change the image view image to the showing mole
+            moleImageView.setImageResource(R.drawable.img_with_mole);
 
-        // Set visibility
-        mole.setVisible(true);
+            // Set visibility
+            mole.setVisible(true);
+        }
     }
 
     private void hideMole(){

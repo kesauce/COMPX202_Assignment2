@@ -28,7 +28,7 @@ public class Leaderboard {
 
     public void updateLeaderboard(Player newPlayer){
 
-        if (leaderboard.size() < 5){
+        if (leaderboard.size() < MAX_LEADERBOARD_SIZE){
             leaderboard.add(newPlayer);
             leaderboard.sort(Comparator.comparingInt(Player::getPlayerScore).reversed());
         }
